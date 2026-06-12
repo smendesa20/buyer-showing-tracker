@@ -7,14 +7,14 @@
   "theme_color": "#008B8B",
   "icons": [
     {
-      "src": "EXITSHANELOGO 2026.jpg",
+      "src": "app-icon.png",
       "sizes": "192x192",
-      "type": "image/jpeg"
+      "type": "image/png"
     },
     {
-      "src": "EXITSHANELOGO 2026.jpg",
+      "src": "app-icon.png",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/png"
     }
   ]
 }
