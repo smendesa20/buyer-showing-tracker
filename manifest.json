@@ -1,0 +1,20 @@
+{
+  "name": "Showing Tracker",
+  "short_name": "Showings",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#e0f2f1",
+  "theme_color": "#008B8B",
+  "icons": [
+    {
+      "src": "EXITSHANELOGO 2026.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "EXITSHANELOGO 2026.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
