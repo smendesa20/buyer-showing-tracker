@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Showing Tracker — Shane Mendes</title>
+<title>Showing Tracker | Shane Mendes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Lato:wght@400;700&display=swap" rel="stylesheet">
@@ -120,16 +120,18 @@
 
   .field{margin-bottom:14px;}
   .field > label{display:block;font-family:'Montserrat';font-weight:700;font-size:13px;margin-bottom:6px;color:var(--ink);}
-  .field input[type=text],.field input[type=number],.field textarea{
+  .field input[type=text],.field input[type=number],.field input[type=date],.field textarea{
     width:100%;font-family:'Lato';font-size:16px;color:var(--ink);
     border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;resize:vertical;
   }
+  .field input[type=date]{min-height:46px;}
   .field input:focus,.field textarea:focus,.buyer-bar select:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal);}
   .row2{display:flex;gap:10px;}
-  .row2 > .field{flex:1;margin-bottom:14px;}
+  .row2 > .field{flex:1;margin-bottom:14px;min-width:0;}
 
   /* Mic */
   .ta-wrap{position:relative;}
+  .ta-wrap textarea{padding-right:52px;}
   .mic{
     position:absolute;right:8px;bottom:8px;width:38px;height:38px;border-radius:50%;
     border:1px solid var(--line);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;
@@ -178,9 +180,24 @@
   .v-grey{background:var(--grey-bg);border-color:#C7D2CF;} .v-grey .num,.v-grey .vt{color:var(--grey);}
 
   /* Showings list */
-  .rank-head{display:flex;align-items:baseline;justify-content:space-between;margin:24px 4px 12px;}
+  .rank-head{display:flex;align-items:baseline;justify-content:space-between;margin:24px 4px 10px;gap:10px;flex-wrap:wrap;}
   .rank-head h2{font-size:18px;font-weight:800;margin:0;}
   .rank-head .count{font-size:13px;color:var(--ink-soft);font-weight:700;font-family:'Montserrat';}
+
+  .view-toggle{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;margin:0 4px 12px;}
+  .view-toggle button{flex:1;border:none;background:none;font-family:'Montserrat';font-weight:700;font-size:13px;color:var(--ink-soft);padding:8px 10px;border-radius:999px;cursor:pointer;}
+  .view-toggle button.on{background:var(--teal);color:#fff;}
+
+  .day-group{margin-bottom:12px;}
+  .day-group > summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:10px;
+    font-family:'Montserrat';font-weight:800;font-size:14px;
+  }
+  .day-group > summary::-webkit-details-marker{display:none;}
+  .day-group > summary .dg-meta{font-weight:700;font-size:12px;color:var(--ink-soft);}
+  .day-group > summary .dg-chev{color:var(--teal);font-size:13px;transition:.15s;}
+  .day-group[open] > summary .dg-chev{transform:rotate(180deg);}
 
   .show-card{background:var(--card);border:1px solid rgba(255,255,255,0.4);border-left-width:5px;border-radius:20px;backdrop-filter:blur(10px);padding:14px 15px;box-shadow:var(--shadow);margin-bottom:11px;}
   .show-card.v-green{border-left-color:var(--green);}
@@ -193,6 +210,7 @@
   .sc-main{flex:1;min-width:0;}
   .sc-addr{font-family:'Montserrat';font-weight:700;font-size:15px;word-break:break-word;}
   .sc-price{color:var(--ink-soft);font-size:13.5px;font-weight:700;}
+  .sc-date{color:var(--teal-dk);font-size:12px;font-weight:700;font-family:'Montserrat';}
   .sc-badge{display:inline-block;font-family:'Montserrat';font-weight:800;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-top:5px;}
   .v-green .sc-badge{background:var(--green-bg);color:var(--green);}
   .v-teal .sc-badge{background:var(--teal-soft);color:var(--teal);}
@@ -203,7 +221,7 @@
   .sc-detail .lbl{font-family:'Montserrat';font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-soft);margin:9px 0 2px;}
   .sc-detail .lbl:first-child{margin-top:0;}
   .sc-actions{display:flex;gap:8px;margin-top:12px;}
-  .chev{margin-left:auto;color:var(--ink-soft);font-size:13px;cursor:pointer;background:none;border:none;font-family:'Montserrat';font-weight:700;}
+  .chev{margin-left:auto;color:var(--ink-soft);font-size:13px;cursor:pointer;background:none;border:none;font-family:'Montserrat';font-weight:700;white-space:nowrap;}
 
   .empty{text-align:center;color:var(--ink-soft);padding:30px 20px;}
   .empty .big{font-family:'Montserrat';font-weight:800;font-size:16px;color:var(--ink);margin-bottom:4px;}
@@ -214,6 +232,19 @@
   .hint{font-size:12px;color:var(--ink-soft);margin-top:6px;}
   .pill-add{display:flex;gap:8px;margin-top:10px;}
   .pill-add input{flex:1;}
+
+  /* Send / backup dialogs */
+  .opt{display:flex;align-items:flex-start;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:9px;cursor:pointer;}
+  .opt input{margin-top:4px;accent-color:var(--teal);}
+  .opt .ot{font-family:'Montserrat';font-weight:800;font-size:14px;}
+  .opt .os{font-size:12.5px;color:var(--ink-soft);}
+  .opt.sel{border-color:var(--teal);background:var(--teal-soft);}
+  .stack{display:flex;flex-direction:column;gap:9px;margin-top:14px;}
+
+  .backup-card .row{display:flex;gap:9px;}
+  .backup-card .row .btn{flex:1;}
+  .backup-note{font-size:12.5px;color:var(--ink-soft);margin-top:8px;}
+  .backup-note.warn{color:var(--amber);font-weight:700;}
 
   dialog::backdrop{background:rgba(19,33,31,.45);}
   dialog{border:none;border-radius:18px;padding:0;max-width:430px;width:92%;box-shadow:0 20px 60px rgba(0,0,0,.3);}
@@ -250,7 +281,7 @@
     <select id="buyerSel"></select>
     <button class="btn btn-ghost btn-sm" id="newBuyerBtn">+ New</button>
     <button class="btn btn-line btn-sm" id="editBuyerBtn">Edit</button>
-    <button class="btn btn-teal btn-sm" id="pdfTopBtn">PDF</button>
+    <button class="btn btn-teal btn-sm" id="pdfTopBtn">Send PDF</button>
   </div>
 
   <!-- Must-have list (locked once) -->
@@ -260,22 +291,21 @@
     <p class="sub">Lock these in at the buyer consult. Every home gets checked against this same list.</p>
     <div class="mh-list" id="mhEditList"></div>
     <div class="pill-add">
-      <input type="text" id="mhInput" placeholder="e.g. Main-floor bathroom" />
+      <input type="text" id="mhInput" placeholder="e.g. Main floor bathroom" />
       <button class="btn btn-teal btn-sm" id="mhAddBtn">Add</button>
     </div>
   </div>
 
   <!-- New showing form -->
-  <div class="card">
+  <div class="card" id="formCard">
     <span class="eyebrow">After the walk-through</span>
     <h2 id="formTitle">Score this home</h2>
     <p class="sub">Ask out loud, agree on one score, save, move to the next.</p>
 
+    <div class="field"><label for="fAddress">Address</label><input type="text" id="fAddress" placeholder="123 Main St, Niagara Falls" autocomplete="off"></div>
     <div class="row2">
-      <div class="field"><label>Address</label><input type="text" id="fAddress" placeholder="123 Main St, Niagara Falls" autocomplete="off"></div>
-    </div>
-    <div class="row2">
-      <div class="field"><label>Asking price</label><input type="text" id="fPrice" placeholder="$649,900" inputmode="decimal"></div>
+      <div class="field"><label for="fPrice">Asking price</label><input type="text" id="fPrice" placeholder="$649,900" inputmode="decimal"></div>
+      <div class="field"><label for="fDate">Showing date</label><input type="date" id="fDate"></div>
     </div>
 
     <div class="field">
@@ -286,26 +316,34 @@
     </div>
 
     <div class="field">
-      <label>What stood out — likes</label>
+      <label for="fLikes">What stood out?</label>
       <div class="ta-wrap">
-        <textarea id="fLikes" rows="3" placeholder="Top things they loved…"></textarea>
-        <button class="mic" data-target="fLikes" title="Dictate" type="button" aria-label="Dictate likes"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.39-.9.88 0 2.76-2.24 5-5.01 5s-5.01-2.24-5.01-5c0-.49-.41-.88-.9-.88s-.9.39-.9.88c0 3.24 2.46 5.93 5.61 6.36V21c0 .55.45 1 1 1s1-.45 1-1v-2.76c3.15-.43 5.61-3.12 5.61-6.36 0-.49-.41-.88-.9-.88z"/></svg></button>
+        <textarea id="fLikes" rows="3" placeholder="In their words: what they loved"></textarea>
+        <button class="mic" data-target="fLikes" title="Dictate" type="button" aria-label="Dictate what stood out"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.39-.9.88 0 2.76-2.24 5-5.01 5s-5.01-2.24-5.01-5c0-.49-.41-.88-.9-.88s-.9.39-.9.88c0 3.24 2.46 5.93 5.61 6.36V21c0 .55.45 1 1 1s1-.45 1-1v-2.76c3.15-.43 5.61-3.12 5.61-6.36 0-.49-.41-.88-.9-.88z"/></svg></button>
       </div>
     </div>
 
     <div class="field">
-      <label>Dislikes / dealbreakers</label>
+      <label for="fDislikes">What didn't stand out?</label>
       <div class="ta-wrap">
-        <textarea id="fDislikes" rows="3" placeholder="What they didn't like…"></textarea>
-        <button class="mic" data-target="fDislikes" title="Dictate" type="button" aria-label="Dictate dislikes"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.39-.9.88 0 2.76-2.24 5-5.01 5s-5.01-2.24-5.01-5c0-.49-.41-.88-.9-.88s-.9.39-.9.88c0 3.24 2.46 5.93 5.61 6.36V21c0 .55.45 1 1 1s1-.45 1-1v-2.76c3.15-.43 5.61-3.12 5.61-6.36 0-.49-.41-.88-.9-.88z"/></svg></button>
+        <textarea id="fDislikes" rows="3" placeholder="In their words: what they didn't like, any dealbreakers"></textarea>
+        <button class="mic" data-target="fDislikes" title="Dictate" type="button" aria-label="Dictate what didn't stand out"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.39-.9.88 0 2.76-2.24 5-5.01 5s-5.01-2.24-5.01-5c0-.49-.41-.88-.9-.88s-.9.39-.9.88c0 3.24 2.46 5.93 5.61 6.36V21c0 .55.45 1 1 1s1-.45 1-1v-2.76c3.15-.43 5.61-3.12 5.61-6.36 0-.49-.41-.88-.9-.88z"/></svg></button>
       </div>
     </div>
 
     <div class="field">
-      <label>Agreed score — out of 10</label>
+      <label for="fHood">What did you think of the neighbourhood?</label>
+      <div class="ta-wrap">
+        <textarea id="fHood" rows="2" placeholder="In their words: street, noise, parks, commute, feel"></textarea>
+        <button class="mic" data-target="fHood" title="Dictate" type="button" aria-label="Dictate neighbourhood"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.39-.9.88 0 2.76-2.24 5-5.01 5s-5.01-2.24-5.01-5c0-.49-.41-.88-.9-.88s-.9.39-.9.88c0 3.24 2.46 5.93 5.61 6.36V21c0 .55.45 1 1 1s1-.45 1-1v-2.76c3.15-.43 5.61-3.12 5.61-6.36 0-.49-.41-.88-.9-.88z"/></svg></button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Agreed score out of 10</label>
       <div class="score-grid" id="scoreGrid"></div>
       <div class="verdict v-grey" id="verdict">
-        <div class="num" id="vNum">–</div>
+        <div class="num" id="vNum">?</div>
         <div><div class="vt" id="vText">No score yet</div><div class="va" id="vAction">Tap a number above.</div></div>
       </div>
     </div>
@@ -317,15 +355,29 @@
     <p class="hint" id="editHint" style="display:none;"></p>
   </div>
 
-  <!-- Ranked showings -->
+  <!-- Homes -->
   <div class="rank-head">
-    <h2>Homes ranked</h2>
-    <div style="display:flex; align-items:center; gap:10px;">
-      <span class="count" id="countLbl"></span>
-      <button class="btn btn-danger btn-sm" id="clearDayBtn" style="display:none; padding:4px 8px; font-size:11px;">Start New Day</button>
-    </div>
+    <h2>Homes</h2>
+    <span class="count" id="countLbl"></span>
+  </div>
+  <div class="view-toggle" id="viewToggle">
+    <button data-view="day" class="on">By showing day</button>
+    <button data-view="score">Best overall</button>
   </div>
   <div id="showList"></div>
+
+  <!-- Backup -->
+  <div class="card backup-card" style="margin-top:22px;">
+    <span class="eyebrow">Keep your notes safe</span>
+    <h2>Backup</h2>
+    <p class="sub">Everything lives on this phone. Back up every week or two, and before you clear your browser or switch phones.</p>
+    <div class="row">
+      <button class="btn btn-ghost" id="backupBtn">Back up now</button>
+      <button class="btn btn-line" id="restoreBtn">Restore</button>
+    </div>
+    <div class="backup-note" id="backupNote"></div>
+    <input type="file" id="restoreInput" accept=".json,application/json" style="display:none">
+  </div>
 
 </div>
 
@@ -334,8 +386,8 @@
 <!-- Buyer dialog -->
 <dialog id="buyerDlg"><div class="dlg">
   <h3 id="dlgTitle">New buyer</h3>
-  <div class="field"><label>Buyer name(s)</label><input type="text" id="dBuyerName" placeholder="Jamie &amp; Sam Carter"></div>
-  <div class="field"><label>Date started</label><input type="text" id="dBuyerDate" placeholder="Jun 12, 2026"></div>
+  <div class="field"><label for="dBuyerName">Buyer name(s)</label><input type="text" id="dBuyerName" placeholder="Jamie &amp; Sam Carter"></div>
+  <div class="field"><label for="dBuyerDate">Date started</label><input type="text" id="dBuyerDate" placeholder="Jun 12, 2026"></div>
   <div class="toolbar">
     <button class="btn btn-line" id="dlgCancel">Cancel</button>
     <button class="btn btn-teal" id="dlgSave">Save</button>
@@ -343,6 +395,19 @@
   <div id="dlgDeleteWrap" style="margin-top:10px;display:none;">
     <button class="btn btn-danger btn-block" id="dlgDelete">Delete this buyer &amp; all their homes</button>
   </div>
+</div></dialog>
+
+<!-- Send PDF dialog -->
+<dialog id="pdfDlg"><div class="dlg">
+  <h3>Send to your buyers</h3>
+  <label class="opt sel" id="optDay"><input type="radio" name="pdfScope" value="day" checked><div><div class="ot">Latest showing day</div><div class="os" id="optDaySub"></div></div></label>
+  <label class="opt" id="optAll"><input type="radio" name="pdfScope" value="all"><div><div class="ot">All homes so far</div><div class="os" id="optAllSub"></div></div></label>
+  <div class="stack">
+    <button class="btn btn-teal btn-block" id="pdfShareBtn">Share PDF</button>
+    <button class="btn btn-ghost btn-block" id="pdfDownloadBtn">Download PDF</button>
+    <button class="btn btn-line btn-block" id="pdfCancelBtn">Cancel</button>
+  </div>
+  <p class="hint" id="shareHint" style="display:none;">Sharing isn't available in this browser, so the PDF will download instead.</p>
 </div></dialog>
 
 </div> <!-- End app-container -->
@@ -354,34 +419,56 @@ let DB=load();
 let editingId=null;       // showing being edited
 let curScore=null;        // selected score in form
 let curHits=new Set();    // must-haves ticked in form
+let viewMode='day';       // 'day' or 'score'
 
 function load(){
   try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r);}catch(e){}
   return {activeBuyerId:null,buyers:{}};
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){toast('Storage full — couldn’t save');}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){toast('Storage full. Couldn’t save.');}}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 function activeBuyer(){return DB.buyers[DB.activeBuyerId]||null;}
+
+/* ---------- Dates ---------- */
+function pad(n){return String(n).padStart(2,'0');}
+function isoFromDate(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function todayISO(){return isoFromDate(new Date());}
+function dateFromISO(iso){const p=String(iso||'').split('-').map(Number);if(p.length!==3||!p[0])return null;return new Date(p[0],p[1]-1,p[2]);}
+function longDay(iso){const d=dateFromISO(iso);return d?d.toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric',year:'numeric'}):'No date';}
+function shortDay(iso){const d=dateFromISO(iso);return d?d.toLocaleDateString('en-CA',{month:'short',day:'numeric'}):'';}
+function todayStr(){return new Date().toLocaleDateString('en-CA',{year:'numeric',month:'short',day:'numeric'});}
+
+/* ---------- Migrate older saved data ---------- */
+function migrate(){
+  Object.values(DB.buyers||{}).forEach(b=>{
+    b.mustHaves=b.mustHaves||[];
+    b.showings=(b.showings||[]).map(s=>{
+      if(!s.date)s.date=isoFromDate(new Date(s.ts||Date.now()));
+      if(s.hood==null)s.hood='';
+      return s;
+    });
+  });
+}
 
 /* ---------- Verdict logic (Shane's rule) ---------- */
 function verdict(s){
   if(s==null) return {cls:'v-grey',t:'No score yet',a:'Tap a number above.'};
-  if(s>=9)   return {cls:'v-green',t:'Make an offer',a:'This is the one — write it up.'};
+  if(s>=9)   return {cls:'v-green',t:'Make an offer',a:'This is the one. Ask how it feels to them.'};
   if(s===8)  return {cls:'v-teal',t:'Strong contender',a:'Start the offer conversation.'};
   if(s>=6)   return {cls:'v-amber',t:'Watch it',a:'A price drop could push this to an 8.'};
-  return {cls:'v-grey',t:'Keep looking',a:'Not close enough — note why and move on.'};
+  return {cls:'v-grey',t:'Keep looking',a:'Not close enough. Note why and move on.'};
 }
 
 /* ---------- Toast ---------- */
 let toastT;
-function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2200);}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2400);}
 
 /* ---------- Buyer bar ---------- */
 const buyerSel=document.getElementById('buyerSel');
 function renderBuyerBar(){
   buyerSel.innerHTML='';
   const ids=Object.keys(DB.buyers);
-  if(!ids.length){const o=document.createElement('option');o.textContent='— no buyer yet —';o.value='';buyerSel.appendChild(o);}
+  if(!ids.length){const o=document.createElement('option');o.textContent='No buyer yet';o.value='';buyerSel.appendChild(o);}
   ids.forEach(id=>{const b=DB.buyers[id];const o=document.createElement('option');o.value=id;o.textContent=b.name||'(unnamed)';if(id===DB.activeBuyerId)o.selected=true;buyerSel.appendChild(o);});
 }
 buyerSel.addEventListener('change',()=>{DB.activeBuyerId=buyerSel.value;save();renderAll();});
@@ -415,7 +502,6 @@ document.getElementById('dlgDelete').onclick=()=>{
   DB.activeBuyerId=Object.keys(DB.buyers)[0]||null;
   save();dlg.close();renderAll();
 };
-function todayStr(){return new Date().toLocaleDateString('en-CA',{year:'numeric',month:'short',day:'numeric'});}
 
 /* ---------- Must-have editor ---------- */
 const mhInput=document.getElementById('mhInput');
@@ -463,24 +549,27 @@ function updateHits(){
 
 /* ---------- Score buttons ---------- */
 const scoreGrid=document.getElementById('scoreGrid');
-for(let i=1;i<=10;i++){const btn=document.createElement('button');btn.className='score-btn';btn.textContent=i;btn.onclick=()=>{curScore=i;paintScore();};scoreGrid.appendChild(btn);}
+for(let i=1;i<=10;i++){const btn=document.createElement('button');btn.className='score-btn';btn.type='button';btn.textContent=i;btn.onclick=()=>{curScore=i;paintScore();};scoreGrid.appendChild(btn);}
 function paintScore(){
   [...scoreGrid.children].forEach((b,i)=>b.classList.toggle('sel',(i+1)===curScore));
   const v=verdict(curScore);const box=document.getElementById('verdict');
   box.className='verdict '+v.cls;
-  document.getElementById('vNum').textContent=curScore==null?'–':curScore;
+  document.getElementById('vNum').textContent=curScore==null?'?':curScore;
   document.getElementById('vText').textContent=v.t;
   document.getElementById('vAction').textContent=v.a;
 }
 
 /* ---------- Save / edit / clear showing ---------- */
 document.getElementById('saveBtn').onclick=saveShowing;
-document.getElementById('clearBtn').onclick=()=>{if(editingId){editingId=null;}clearForm();};
-function clearForm(){
+document.getElementById('clearBtn').onclick=()=>{editingId=null;clearForm();};
+function clearForm(keepDate){
+  const keep=document.getElementById('fDate').value;
   document.getElementById('fAddress').value='';
   document.getElementById('fPrice').value='';
   document.getElementById('fLikes').value='';
   document.getElementById('fDislikes').value='';
+  document.getElementById('fHood').value='';
+  document.getElementById('fDate').value = (keepDate&&keep)?keep:todayISO();
   curScore=null;curHits=new Set();
   document.getElementById('formTitle').textContent='Score this home';
   document.getElementById('editHint').style.display='none';
@@ -491,33 +580,34 @@ function clearForm(){
 const fPrice = document.getElementById('fPrice');
 fPrice.addEventListener('input', (e) => {
   let val = e.target.value.replace(/[^\d]/g, '');
-  if (!val) {
-    e.target.value = '';
-    return;
-  }
+  if (!val) { e.target.value = ''; return; }
   e.target.value = '$' + parseInt(val, 10).toLocaleString('en-US');
 });
 
 function saveShowing(){
+  stopRec();
   const b=activeBuyer();if(!b){toast('Add a buyer first');return;}
   const addr=document.getElementById('fAddress').value.trim();
   if(!addr){toast('Add an address');document.getElementById('fAddress').focus();return;}
   if(curScore==null){toast('Pick an agreed score');return;}
+  const date=document.getElementById('fDate').value||todayISO();
+  const prev=editingId?b.showings.find(s=>s.id===editingId):null;
   const rec={
     id:editingId||uid(),
     address:addr,
     price:document.getElementById('fPrice').value.trim(),
+    date:date,
     hits:[...curHits].filter(m=>b.mustHaves.includes(m)),
     total:b.mustHaves.length,
     likes:document.getElementById('fLikes').value.trim(),
     dislikes:document.getElementById('fDislikes').value.trim(),
+    hood:document.getElementById('fHood').value.trim(),
     score:curScore,
-    ts:Date.now()
+    ts:prev?prev.ts:Date.now()
   };
-  if(editingId){const i=b.showings.findIndex(s=>s.id===editingId);if(i>-1)b.showings[i]=rec;editingId=null;toast('Updated');}
-  else{b.showings.push(rec);toast('Saved — next home');}
-  save();clearForm();renderList();
-  document.getElementById('fAddress').focus();
+  if(editingId){const i=b.showings.findIndex(s=>s.id===editingId);if(i>-1)b.showings[i]=rec;editingId=null;toast('Updated');clearForm(false);}
+  else{b.showings.push(rec);toast('Saved. Next home.');clearForm(true);}
+  save();renderList();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function editShowing(id){
@@ -525,14 +615,16 @@ function editShowing(id){
   editingId=id;
   document.getElementById('fAddress').value=s.address;
   document.getElementById('fPrice').value=s.price||'';
+  document.getElementById('fDate').value=s.date||todayISO();
   document.getElementById('fLikes').value=s.likes||'';
   document.getElementById('fDislikes').value=s.dislikes||'';
+  document.getElementById('fHood').value=s.hood||'';
   curScore=s.score;curHits=new Set(s.hits||[]);
   document.getElementById('formTitle').textContent='Edit home';
-  const hint=document.getElementById('editHint');hint.style.display='block';hint.textContent='Editing '+s.address+' — Clear to start fresh.';
+  const hint=document.getElementById('editHint');hint.style.display='block';hint.textContent='Editing '+s.address+'. Tap Clear to start fresh.';
   document.getElementById('saveBtn').textContent='Update home';
   paintScore();renderMHCheck();
-  document.querySelector('.card .eyebrow').scrollIntoView({behavior:'smooth',block:'center'});
+  document.getElementById('formCard').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function deleteShowing(id){
   const b=activeBuyer();const s=b.showings.find(x=>x.id===id);
@@ -540,61 +632,76 @@ function deleteShowing(id){
   b.showings=b.showings.filter(x=>x.id!==id);save();renderList();toast('Deleted');
 }
 
-/* ---------- Render ranked list ---------- */
+/* ---------- Homes list ---------- */
+document.querySelectorAll('#viewToggle button').forEach(btn=>{
+  btn.onclick=()=>{viewMode=btn.dataset.view;document.querySelectorAll('#viewToggle button').forEach(x=>x.classList.toggle('on',x===btn));renderList();};
+});
+const byScore=(a,c)=>c.score-a.score||(c.date||'').localeCompare(a.date||'')||c.ts-a.ts;
+function dayGroups(b){
+  const g={};b.showings.forEach(s=>{(g[s.date]=g[s.date]||[]).push(s);});
+  return Object.keys(g).sort((a,c)=>c.localeCompare(a)).map(d=>({date:d,homes:g[d].sort(byScore)}));
+}
+function cardFor(s,showDate){
+  const b=activeBuyer();
+  const v=verdict(s.score);
+  const card=document.createElement('div');card.className='show-card '+v.cls;
+  const hitTxt=s.total?`${(s.hits||[]).length}/${s.total} must-haves`:'';
+  const priceLine=[esc(s.price||''),hitTxt].filter(Boolean).join(' · ');
+  const missing=s.total?b.mustHaves.filter(m=>!(s.hits||[]).includes(m)):[];
+  card.innerHTML=`
+    <div class="sc-top">
+      <div class="sc-score">${s.score}</div>
+      <div class="sc-main">
+        <div class="sc-addr">${esc(s.address)}</div>
+        ${showDate?`<div class="sc-date">${esc(longDay(s.date))}</div>`:''}
+        <div class="sc-price">${priceLine}</div>
+        <span class="sc-badge">${v.t}</span>
+      </div>
+      <button class="chev" data-act="toggle">Details ▾</button>
+    </div>
+    <div class="sc-detail">
+      ${(s.hits&&s.hits.length)?`<div class="lbl">Must-haves hit</div>${s.hits.map(esc).join(' · ')}`:''}
+      ${missing.length?`<div class="lbl">Missing</div>${missing.map(esc).join(' · ')}`:''}
+      ${s.likes?`<div class="lbl">What stood out</div>${esc(s.likes)}`:''}
+      ${s.dislikes?`<div class="lbl">What didn't stand out</div>${esc(s.dislikes)}`:''}
+      ${s.hood?`<div class="lbl">Neighbourhood</div>${esc(s.hood)}`:''}
+      <div class="sc-actions">
+        <button class="btn btn-line btn-sm" data-act="edit">Edit</button>
+        <button class="btn btn-danger btn-sm" data-act="del">Delete</button>
+      </div>
+    </div>`;
+  card.querySelector('[data-act="toggle"]').onclick=()=>{
+    const d=card.querySelector('.sc-detail');d.classList.toggle('open');
+    card.querySelector('[data-act="toggle"]').textContent = d.classList.contains('open')?'Details ▴':'Details ▾';
+  };
+  card.querySelector('[data-act="edit"]').onclick=()=>editShowing(s.id);
+  card.querySelector('[data-act="del"]').onclick=()=>deleteShowing(s.id);
+  return card;
+}
 function renderList(){
   const b=activeBuyer();const list=document.getElementById('showList');list.innerHTML='';
   const cnt=document.getElementById('countLbl');
-  const clearDayBtn=document.getElementById('clearDayBtn');
   if(!b||!b.showings.length){
-    list.innerHTML='<div class="empty"><div class="big">No homes scored yet</div>Walk a house, fill the card above, and it’ll rank here.</div>';
-    cnt.textContent='';clearDayBtn.style.display='none';return;
+    list.innerHTML='<div class="empty"><div class="big">No homes scored yet</div>Walk a house, fill the card above, and it’ll show up here.</div>';
+    cnt.textContent='';return;
   }
-  cnt.textContent=b.showings.length+(b.showings.length===1?' home':' homes');
-  clearDayBtn.style.display='block';
-  const sorted=[...b.showings].sort((a,c)=>c.score-a.score||c.ts-a.ts);
-  sorted.forEach((s,idx)=>{
-    const v=verdict(s.score);
-    const card=document.createElement('div');card.className='show-card '+v.cls;
-    const hitTxt=s.total?`${(s.hits||[]).length}/${s.total} must-haves`:'';
-    card.innerHTML=`
-      <div class="sc-top">
-        <div class="sc-score">${s.score}</div>
-        <div class="sc-main">
-          <div class="sc-addr">${esc(s.address)}</div>
-          <div class="sc-price">${esc(s.price||'')} ${s.price&&hitTxt?'·':''} ${hitTxt}</div>
-          <span class="sc-badge">${v.t}</span>
-        </div>
-        <button class="chev" data-act="toggle">Details ▾</button>
-      </div>
-      <div class="sc-detail">
-        ${(s.hits&&s.hits.length)?`<div class="lbl">Must-haves hit</div>${s.hits.map(esc).join(' · ')}`:''}
-        ${(s.total&&(s.hits||[]).length<s.total)?`<div class="lbl">Missing</div>${activeBuyer().mustHaves.filter(m=>!(s.hits||[]).includes(m)).map(esc).join(' · ')}`:''}
-        ${s.likes?`<div class="lbl">Likes</div>${esc(s.likes)}`:''}
-        ${s.dislikes?`<div class="lbl">Dislikes</div>${esc(s.dislikes)}`:''}
-        <div class="sc-actions">
-          <button class="btn btn-line btn-sm" data-act="edit">Edit</button>
-          <button class="btn btn-danger btn-sm" data-act="del">Delete</button>
-        </div>
-      </div>`;
-    card.querySelector('[data-act="toggle"]').onclick=()=>{
-      card.querySelector('.sc-detail').classList.toggle('open');
-      card.querySelector('[data-act="toggle"]').textContent = card.querySelector('.sc-detail').classList.contains('open')?'Details ▴':'Details ▾';
-    };
-    card.querySelector('[data-act="edit"]').onclick=()=>editShowing(s.id);
-    card.querySelector('[data-act="del"]').onclick=()=>deleteShowing(s.id);
-    list.appendChild(card);
+  const groups=dayGroups(b);
+  const n=b.showings.length;
+  cnt.textContent=`${n} ${n===1?'home':'homes'} · ${groups.length} ${groups.length===1?'day':'days'}`;
+  if(viewMode==='score'){
+    [...b.showings].sort(byScore).forEach(s=>list.appendChild(cardFor(s,true)));
+    return;
+  }
+  groups.forEach((g,i)=>{
+    const det=document.createElement('details');det.className='day-group';if(i===0)det.open=true;
+    const top=g.homes[0];
+    const sum=document.createElement('summary');
+    sum.innerHTML=`<span>${esc(longDay(g.date))}</span><span class="dg-meta">${g.homes.length} ${g.homes.length===1?'home':'homes'} · top ${top.score}/10 <span class="dg-chev">▾</span></span>`;
+    det.appendChild(sum);
+    g.homes.forEach(s=>det.appendChild(cardFor(s,false)));
+    list.appendChild(det);
   });
 }
-
-document.getElementById('clearDayBtn').onclick=()=>{
-  const b=activeBuyer(); if(!b) return;
-  if(confirm(`Are you sure you want to clear all ${b.showings.length} homes for ${b.name}?\n\nMake sure you downloaded your PDF for today first! This will wipe the list so you can start a fresh day of showings.`)){
-    b.showings = [];
-    save();
-    renderList();
-    toast('Started a fresh day');
-  }
-};
 
 /* ---------- Voice dictation ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -615,21 +722,73 @@ function startRec(btn){
       let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;
       ta.value=(ta.value?ta.value.replace(/\s*$/,'')+' ':'')+t.trim();
     };
-    recog.onerror=e=>{toast(e.error==='not-allowed'?'Mic blocked — allow access':'Voice error: '+e.error);stopRec();};
+    recog.onerror=e=>{toast(e.error==='not-allowed'?'Mic blocked. Allow access.':'Voice error: '+e.error);stopRec();};
     recog.onend=()=>{if(recBtn===btn)stopRec();};
     recog.start();recBtn=btn;btn.classList.add('rec');
   }catch(err){toast('Voice not available here');}
 }
 function stopRec(){if(recog){try{recog.stop();}catch(e){}recog=null;}if(recBtn){recBtn.classList.remove('rec');recBtn=null;}}
 
-/* ---------- PDF export ---------- */
-document.getElementById('pdfTopBtn').onclick=exportPDF;
-function exportPDF(){
-  const b=activeBuyer();if(!b||!b.showings.length) { toast('No homes to export yet'); return; }
-  if(!window.jspdf){toast('PDF library didn’t load — need internet');return;}
+/* ---------- Sharing helpers ---------- */
+function canShareFile(type,name){
+  try{
+    if(!navigator.canShare||!navigator.share)return false;
+    return navigator.canShare({files:[new File(['x'],name,{type})]});
+  }catch(e){return false;}
+}
+async function shareOrDownload(blob,fname,type,title,text,forceDownload){
+  if(!forceDownload&&canShareFile(type,fname)){
+    try{
+      await navigator.share({files:[new File([blob],fname,{type})],title,text});
+      return 'shared';
+    }catch(e){
+      if(e&&e.name==='AbortError')return 'cancelled';
+    }
+  }
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+  return 'downloaded';
+}
+
+/* ---------- Send PDF dialog ---------- */
+const pdfDlg=document.getElementById('pdfDlg');
+document.getElementById('pdfTopBtn').onclick=()=>{
+  const b=activeBuyer();if(!b||!b.showings.length){toast('No homes to send yet');return;}
+  const groups=dayGroups(b);
+  document.getElementById('optDaySub').textContent=`${longDay(groups[0].date)} · ${groups[0].homes.length} ${groups[0].homes.length===1?'home':'homes'}`;
+  document.getElementById('optAllSub').textContent=`${b.showings.length} ${b.showings.length===1?'home':'homes'} across ${groups.length} ${groups.length===1?'day':'days'}, ranked`;
+  document.querySelector('input[name=pdfScope][value=day]').checked=true;paintOpts();
+  const can=canShareFile('application/pdf','t.pdf');
+  document.getElementById('pdfShareBtn').style.display=can?'block':'none';
+  document.getElementById('shareHint').style.display=can?'none':'block';
+  pdfDlg.showModal();
+};
+document.querySelectorAll('input[name=pdfScope]').forEach(r=>r.addEventListener('change',paintOpts));
+function paintOpts(){document.querySelectorAll('#pdfDlg .opt').forEach(o=>o.classList.toggle('sel',o.querySelector('input').checked));}
+document.getElementById('pdfCancelBtn').onclick=()=>pdfDlg.close();
+document.getElementById('pdfShareBtn').onclick=()=>sendPDF(false);
+document.getElementById('pdfDownloadBtn').onclick=()=>sendPDF(true);
+
+async function sendPDF(forceDownload){
+  const b=activeBuyer();if(!b)return;
+  const scope=document.querySelector('input[name=pdfScope]:checked').value;
+  const built=buildPDF(b,scope);if(!built)return;
+  pdfDlg.close();
+  const res=await shareOrDownload(built.blob,built.fname,'application/pdf','Showing Tracker: '+b.name,`Here are your notes from ${built.label}.`,forceDownload);
+  if(res==='downloaded')toast('PDF downloaded');
+}
+
+/* ---------- PDF build ---------- */
+function buildPDF(b,scope){
+  if(!window.jspdf){toast('PDF tool didn’t load. Check your internet.');return null;}
+  const groups=dayGroups(b);
+  const homes=(scope==='day'?groups[0].homes:[...b.showings]).slice().sort(byScore);
+  const label=scope==='day'?longDay(groups[0].date):'all your showings';
   const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'pt',format:'letter'});
   const teal=[0,139,139],ink=[17,17,17],soft=[85,85,85];
   const W=doc.internal.pageSize.getWidth();
+  const H=doc.internal.pageSize.getHeight();
   // Header band
   doc.setFillColor(...teal);doc.rect(0,0,W,78,'F');
   doc.setTextColor(255,255,255);
@@ -640,27 +799,25 @@ function exportPDF(){
   doc.setTextColor(...ink);doc.setFont('helvetica','bold');doc.setFontSize(13);
   doc.text(`Buyer: ${b.name}`,40,106);
   doc.setFont('helvetica','normal');doc.setTextColor(...soft);doc.setFontSize(10);
-  doc.text(`Started ${b.date||'—'}   |   ${b.showings.length} home(s)   |   Generated ${todayStr()}`,40,122);
+  const scopeTxt=scope==='day'?`Showing day: ${longDay(groups[0].date)}`:`All homes: ${groups.length} showing ${groups.length===1?'day':'days'}`;
+  doc.text(`${scopeTxt}   |   ${homes.length} ${homes.length===1?'home':'homes'}   |   Started ${b.date||'not set'}`,40,122);
   doc.setFontSize(9);
-  doc.text('Rule: 9-10 = make an offer  |  8 = strong contender  |  6-7 = watch for a price drop  |  5 or less = keep looking',40,138);
+  doc.text('How we score: 9 or 10 = make an offer  |  8 = strong contender  |  6 or 7 = watch for a price drop  |  5 or less = keep looking',40,138);
 
-  const sorted=[...b.showings].sort((a,c)=>c.score-a.score||c.ts-a.ts);
-  const rows=sorted.map((s,i)=>{
-    const v=verdict(s.score);
-    return [i+1,s.address,s.price||'—',`${s.score}/10`,s.total?`${(s.hits||[]).length}/${s.total}`:'—',v.t];
-  });
+  const rows=homes.map((s,i)=>[i+1,shortDay(s.date),s.address,s.price||'',`${s.score}/10`,s.total?`${(s.hits||[]).length}/${s.total}`:'',verdict(s.score).t]);
   doc.autoTable({
     startY:152,
-    head:[['#','Address','Price','Score','Must-haves','Verdict']],
+    head:[['#','Date','Address','Price','Score','Must-haves','Verdict']],
     body:rows,
     theme:'grid',
+    margin:{left:40,right:40},
     styles:{font:'helvetica',fontSize:9.5,cellPadding:6,textColor:ink,lineColor:[220,230,228]},
     headStyles:{fillColor:teal,textColor:[255,255,255],fontStyle:'bold'},
     alternateRowStyles:{fillColor:[245,248,247]},
-    columnStyles:{0:{cellWidth:24,halign:'center'},3:{halign:'center'},4:{halign:'center'}},
+    columnStyles:{0:{cellWidth:24,halign:'center'},1:{cellWidth:48},3:{cellWidth:68},4:{halign:'center',cellWidth:44},5:{halign:'center',cellWidth:74},6:{cellWidth:92}},
     didParseCell:d=>{
-      if(d.section==='body'&&d.column.index===5){
-        const v=verdict(sorted[d.row.index].score);
+      if(d.section==='body'&&d.column.index===6){
+        const v=verdict(homes[d.row.index].score);
         if(v.cls==='v-green')d.cell.styles.textColor=[21,127,59];
         else if(v.cls==='v-teal')d.cell.styles.textColor=[0,139,139];
         else if(v.cls==='v-amber')d.cell.styles.textColor=[181,113,10];
@@ -669,42 +826,96 @@ function exportPDF(){
       }
     }
   });
-  // Notes section
-  let y=doc.lastAutoTable.finalY+22;
-  sorted.forEach(s=>{
-    if(y>720){doc.addPage();y=50;}
+  // Notes, in their words
+  let y=doc.lastAutoTable.finalY+26;
+  if(y>H-90){doc.addPage();y=50;}
+  doc.setTextColor(...teal);doc.setFont('helvetica','bold');doc.setFontSize(12);
+  doc.text('In your words',40,y);y+=18;
+  const LX=40,TX=150,TW=W-TX-40;
+  homes.forEach(s=>{
+    if(y>H-110){doc.addPage();y=50;}
     doc.setTextColor(...ink);doc.setFont('helvetica','bold');doc.setFontSize(11);
-    doc.text(`${s.address}  —  ${s.score}/10`,40,y);y+=15;
+    const head=doc.splitTextToSize(`${s.address}  |  ${s.score}/10  |  ${shortDay(s.date)}`,W-80);
+    doc.text(head,LX,y);y+=head.length*14+2;
     doc.setFontSize(9.5);
     const miss=s.total?b.mustHaves.filter(m=>!(s.hits||[]).includes(m)):[];
-    let hasNotes = false;
-    const block=(label,txt,col)=>{
+    let hasNotes=false;
+    const block=(lbl,txt,col)=>{
       if(!txt)return; hasNotes=true;
-      doc.setFont('helvetica','bold');doc.setTextColor(...col);doc.text(label,40,y);
+      const lines=doc.splitTextToSize(txt,TW);
+      if(y+lines.length*12>H-50){doc.addPage();y=50;}
+      doc.setFont('helvetica','bold');doc.setTextColor(...col);doc.text(lbl,LX,y);
       doc.setFont('helvetica','normal');doc.setTextColor(...soft);
-      const lines=doc.splitTextToSize(txt,W-130);doc.text(lines,110,y);y+=Math.max(14,lines.length*12)+2;
+      doc.text(lines,TX,y);y+=Math.max(14,lines.length*12)+3;
     };
-    block('Missing:',miss.join(', '),[181,113,10]);
-    block('Likes:',s.likes,[21,127,59]);
-    block('Dislikes:',s.dislikes,[150,60,60]);
-    if (!hasNotes) {
+    block('Missing',miss.join(', '),[181,113,10]);
+    block('What stood out',s.likes,[21,127,59]);
+    block("What didn't",s.dislikes,[150,60,60]);
+    block('Neighbourhood',s.hood,[0,107,107]);
+    if(!hasNotes){
       doc.setFont('helvetica','italic');doc.setTextColor(150,150,150);
-      doc.text('No notes or missing must-haves recorded.', 40, y); y+=16;
+      doc.text('No notes recorded for this home.',LX,y);y+=16;
     }
-    y+=8;
+    y+=10;
   });
-  const fname=`Showing-Tracker-${(b.name||'buyer').replace(/[^a-z0-9]+/gi,'-')}.pdf`;
-  doc.save(fname);
+  // Footer on every page
+  const pages=doc.internal.getNumberOfPages();
+  for(let p=1;p<=pages;p++){
+    doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(140,140,140);
+    doc.text(`I'm here for you, when life happens.   |   Page ${p} of ${pages}`,40,H-24);
+  }
+  const fname=`Showing-Tracker-${(b.name||'buyer').replace(/[^a-z0-9]+/gi,'-')}-${scope==='day'?groups[0].date:'all-homes'}.pdf`;
+  return {blob:doc.output('blob'),fname,label};
 }
+
+/* ---------- Backup and restore ---------- */
+function renderBackupNote(){
+  const el=document.getElementById('backupNote');
+  if(!DB.lastBackup){el.textContent='No backup yet.';el.className='backup-note warn';return;}
+  const days=Math.floor((Date.now()-DB.lastBackup)/86400000);
+  el.textContent=`Last backup: ${new Date(DB.lastBackup).toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'})}${days>=14?' (time for a new one)':''}`;
+  el.className='backup-note'+(days>=14?' warn':'');
+}
+document.getElementById('backupBtn').onclick=async()=>{
+  const data={app:'shaneShowingTracker',version:2,exported:new Date().toISOString(),data:DB};
+  const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});
+  const fname=`Showing-Tracker-Backup-${todayISO()}.json`;
+  const res=await shareOrDownload(blob,fname,'application/json','Showing Tracker backup','Showing Tracker backup',false);
+  if(res==='cancelled')return;
+  DB.lastBackup=Date.now();save();renderBackupNote();
+  toast(res==='shared'?'Backup shared. Save it somewhere safe.':'Backup downloaded');
+};
+document.getElementById('restoreBtn').onclick=()=>document.getElementById('restoreInput').click();
+document.getElementById('restoreInput').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const parsed=JSON.parse(rd.result);
+      const data=parsed&&parsed.data&&parsed.data.buyers?parsed.data:parsed;
+      if(!data||typeof data.buyers!=='object')throw new Error('bad');
+      const n=Object.keys(data.buyers).length;
+      const when=parsed.exported?new Date(parsed.exported).toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'}):'this file';
+      if(!confirm(`Restore ${n} ${n===1?'buyer':'buyers'} from the backup of ${when}? This replaces everything in the app right now.`))return;
+      DB=data;migrate();
+      if(!DB.activeBuyerId||!DB.buyers[DB.activeBuyerId])DB.activeBuyerId=Object.keys(DB.buyers)[0]||null;
+      save();renderAll();toast('Backup restored');
+    }catch(err){toast('That file isn’t a Showing Tracker backup');}
+    finally{e.target.value='';}
+  };
+  rd.readAsText(f);
+});
 
 /* ---------- util ---------- */
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
 /* ---------- boot ---------- */
-function renderAll(){renderBuyerBar();renderMHEditor();clearForm();renderList();}
+function renderAll(){renderBuyerBar();renderMHEditor();clearForm(false);renderList();renderBackupNote();}
 function init(){
-  if(!Object.keys(DB.buyers).length){const id=uid();DB.buyers[id]={id,name:'My first buyer',date:todayStr(),mustHaves:[],showings:[]};DB.activeBuyerId=id;save();}
+  migrate();
+  if(!Object.keys(DB.buyers).length){const id=uid();DB.buyers[id]={id,name:'My first buyer',date:todayStr(),mustHaves:[],showings:[]};DB.activeBuyerId=id;}
   if(!DB.activeBuyerId||!DB.buyers[DB.activeBuyerId])DB.activeBuyerId=Object.keys(DB.buyers)[0];
+  save();
   renderAll();
 }
 init();
